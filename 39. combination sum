@@ -1,0 +1,38 @@
+
+class Solution {
+public:
+    void solve(vector<int>& candidates, int target, int index,
+               vector<int>& current, vector<vector<int>>& result) {
+        
+        if (target == 0) {
+            result.push_back(current);
+            return;
+        }
+
+        if (target < 0) {
+            return;
+        }
+
+        for (int i = index; i < candidates.size(); i++) {
+            if (candidates[i] > target) {
+                continue;
+            }
+
+            current.push_back(candidates[i]);
+
+            // Same number can be used again
+            solve(candidates, target - candidates[i], i, current, result);
+
+            current.pop_back(); // Backtracking
+        }
+    }
+
+    vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
+        vector<vector<int>> result;
+        vector<int> current;
+
+        solve(candidates, target, 0, current, result);
+
+        return result;
+    }
+};
